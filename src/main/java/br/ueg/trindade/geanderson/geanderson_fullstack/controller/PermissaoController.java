@@ -1,22 +1,21 @@
 package br.ueg.trindade.geanderson.geanderson_fullstack.controller;
 
 import java.util.List;
-
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 import br.ueg.trindade.geanderson.geanderson_fullstack.model.Permissao;
+import br.ueg.trindade.geanderson.geanderson_fullstack.service.PermissaoService;
 
 @RestController
-@RequestMapping("/permissoes")
+@RequestMapping("/api/permissoes")
+@CrossOrigin(origins = "http://localhost:5173")
 public class PermissaoController {
-
-	@GetMapping
-	public List<Permissao> listar() {
-		return List.of(
-				new Permissao(1L, "ADMINISTRADOR", "Permissao para acessar todas as funcionalidades"),
-				new Permissao(2L, "USUARIO", "Permissao para acessar funcionalidades basicas"));
-	}
-
+	private final PermissaoService service;
+	public PermissaoController(PermissaoService service) { this.service = service; }
+	@GetMapping public List<Permissao> listar() { return service.listarTodos(); }
+	@GetMapping("/{id}") public Permissao buscar(@PathVariable Long id) { return service.buscarPorId(id); }
+	@PostMapping @ResponseStatus(HttpStatus.CREATED) public Permissao criar(@Valid @RequestBody Permissao permissao) { return service.criar(permissao); }
+	@PutMapping("/{id}") public Permissao atualizar(@PathVariable Long id, @Valid @RequestBody Permissao permissao) { return service.atualizar(id, permissao); }
+	@DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) public void excluir(@PathVariable Long id) { service.excluir(id); }
 }

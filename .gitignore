@@ -1,5 +1,12 @@
 HELP.md
 target/
+tmp/
+node_modules/
+dist/
+database.mv.db
+database.trace.db
+database-n1.mv.db
+database-n1.trace.db
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/

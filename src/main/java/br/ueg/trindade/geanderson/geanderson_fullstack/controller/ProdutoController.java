@@ -1,23 +1,21 @@
 package br.ueg.trindade.geanderson.geanderson_fullstack.controller;
 
-import java.math.BigDecimal;
 import java.util.List;
-
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 import br.ueg.trindade.geanderson.geanderson_fullstack.model.Produto;
+import br.ueg.trindade.geanderson.geanderson_fullstack.service.ProdutoService;
 
 @RestController
-@RequestMapping("/produtos")
+@RequestMapping("/api/produtos")
+@CrossOrigin(origins = "http://localhost:5173")
 public class ProdutoController {
-
-	@GetMapping
-	public List<Produto> listar() {
-		return List.of(
-				new Produto(1L, "Notebook", "Notebook para estudos e trabalho", new BigDecimal("3500.00"), 5),
-				new Produto(2L, "Mouse", "Mouse sem fio", new BigDecimal("89.90"), 20));
-	}
-
+	private final ProdutoService service;
+	public ProdutoController(ProdutoService service) { this.service = service; }
+	@GetMapping public List<Produto> listar() { return service.listarTodos(); }
+	@GetMapping("/{id}") public Produto buscar(@PathVariable Long id) { return service.buscarPorId(id); }
+	@PostMapping @ResponseStatus(HttpStatus.CREATED) public Produto criar(@Valid @RequestBody Produto produto) { return service.criar(produto); }
+	@PutMapping("/{id}") public Produto atualizar(@PathVariable Long id, @Valid @RequestBody Produto produto) { return service.atualizar(id, produto); }
+	@DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) public void excluir(@PathVariable Long id) { service.excluir(id); }
 }
